@@ -46,6 +46,19 @@ class NotificationService {
 
   void _onNotifTap(NotificationResponse response) {}
 
+  /// Next time the phone's clock shows [hour]:[minute].
+  ///
+  /// `tz.local` is UTC unless it is set, so the time is worked out with the
+  /// phone's own clock first and converted afterwards.
+  static tz.TZDateTime nextOccurrence(int hour, int minute, {DateTime? now}) {
+    final from = now ?? DateTime.now();
+    var next = DateTime(from.year, from.month, from.day, hour, minute);
+    if (next.isBefore(from)) {
+      next = DateTime(from.year, from.month, from.day + 1, hour, minute);
+    }
+    return tz.TZDateTime.from(next, tz.local);
+  }
+
   // ── Schedule all medicine notifications ─────────────────────────────────
 
   Future<void> scheduleAllMedicines() async {
@@ -69,11 +82,7 @@ class NotificationService {
         final now = tz.TZDateTime.now(tz.local);
 
         // ── Exact time notification (with alarm sound) ──
-        var exactTime = tz.TZDateTime(
-            tz.local, now.year, now.month, now.day, hour, minute);
-        if (exactTime.isBefore(now)) {
-          exactTime = exactTime.add(const Duration(days: 1));
-        }
+        final exactTime = nextOccurrence(hour, minute);
 
         final exactTitle = isBangla ? '💊 ওষুধ খাওয়ার সময়!' : '💊 Medicine Time!';
         final exactBody  = isBangla

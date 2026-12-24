@@ -39,7 +39,6 @@ flutter:
 
   assets:
     - assets/images/
-    - assets/sounds/
 
 flutter_launcher_icons:
   android: true

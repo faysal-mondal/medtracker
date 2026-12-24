@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:intl/intl.dart';
 import '../models/models.dart';
+import '../services/dose_service.dart';
 import '../utils/theme.dart';
 import '../widgets/widgets.dart';
 import '../l10n/app_localizations.dart';
@@ -149,10 +150,11 @@ class _MedicineTodayCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final medLogs = logs.where((l) => l.medicineId == medicine.id).toList();
+    final medLogs = logs.where((l) => l.medicineId == medicine.id).toList()
+      ..sort((a, b) => a.scheduledTime.compareTo(b.scheduledTime));
     final done = medLogs.where((l) => l.status == 'done').length;
-    final total = medicine.times.length;
-    final statusText = medLogs.isEmpty ? 'Pending' : (done == total ? 'Done' : 'Partial');
+    final total = medLogs.length;
+    final statusText = done == 0 ? 'Pending' : (done == total ? 'Done' : 'Partial');
 
     return AppCard(
       child: Row(children: [
@@ -170,11 +172,20 @@ class _MedicineTodayCard extends StatelessWidget {
           Text('${medicine.form} · ${medicine.mealInstruction}',
             style: const TextStyle(fontSize: 11, color: kTextMuted)),
           const SizedBox(height: 4),
-          Wrap(spacing: 4, children: medicine.times.map((t) => Container(
-            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-            decoration: BoxDecoration(color: kCard, borderRadius: BorderRadius.circular(6), border: Border.all(color: kBorder)),
-            child: Text(formatTimeStr(t), style: const TextStyle(fontSize: 10, color: kTextSub)),
-          )).toList()),
+          // Tap a time to mark that dose as taken, tap again to undo
+          Wrap(spacing: 6, runSpacing: 2, children: [
+            for (final log in medLogs)
+              FilterChip(
+                label: Text(DateFormat('h:mm a').format(log.scheduledTime)),
+                labelStyle: TextStyle(fontSize: 12, color: log.status == 'done' ? kGreen : kTextSub),
+                selected: log.status == 'done',
+                checkmarkColor: kGreen,
+                backgroundColor: kCard,
+                selectedColor: const Color(0xFF112B1E),
+                side: const BorderSide(color: kBorder),
+                onSelected: (_) => DoseService().toggle(log),
+              ),
+          ]),
         ])),
         if (statusText == 'Done') StatusChip.done()
         else if (statusText == 'Partial') StatusChip('$done/$total', bg: const Color(0xFF2B2010), fg: kAmber)
