@@ -1,17 +1,52 @@
-# medtracker
+# Mediary
 
-A new Flutter project.
+An offline medicine tracker for Android and iOS, built with Flutter. Available in English and Bangla.
 
-## Getting Started
+Mediary keeps medicines, prescriptions and medical reports in one place on the phone. There is no account and no server: everything is stored locally.
 
-This project is a starting point for a Flutter application.
+## Features
 
-A few resources to get you started if this is your first Flutter project:
+- **Medicine schedules:** dosage, form, meal instructions and several times a day
+- **Reminders:** a notification 30 minutes before each dose and another at dose time
+- **Low-stock warnings:** set a refill level per medicine
+- **Prescriptions:** doctor, hospital, visit dates, linked medicines and a photo
+- **Medical reports:** blood tests, X-rays, ECG and more, with a photo or PDF attached
+- **English and Bangla**, switchable in settings
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Built with
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Purpose | Package |
+| :--- | :--- |
+| Local database | `hive`, `hive_flutter` |
+| State | `provider` |
+| Notifications | `flutter_local_notifications`, `timezone` |
+| Files and photos | `image_picker`, `file_picker` |
+| Languages | `flutter_localizations`, `intl` |
+
+## Run it
+
+```bash
+git clone https://github.com/faysal-mondal/medtracker.git
+cd medtracker
+flutter pub get
+flutter run
+```
+
+A release build for Android needs your own signing key, described in `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
+
+## Project structure
+
+```
+lib/
+  main.dart      app start, Hive setup
+  models/        Medicine, Prescription, Report, DoseLog
+  screens/       home, medicines, records, history, profile
+  services/      notifications, language
+  l10n/          English and Bangla text
+  utils/         theme
+  widgets/       shared widgets
+```
+
+## Note
+
+Mediary is a personal organiser, not medical advice. Follow the instructions of your doctor or pharmacist.
