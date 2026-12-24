@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:uuid/uuid.dart';
 import '../models/models.dart';
+import '../services/dose_service.dart';
 import '../services/notification_service.dart';
 import '../utils/theme.dart';
 import '../widgets/widgets.dart';
@@ -380,6 +381,7 @@ class _AddMedicineScreenState extends State<AddMedicineScreen> {
     } else {
       await box.add(m);
     }
+    await DoseService().sync();
     // Re-schedule all notifications after any medicine change
     await NotificationService().scheduleAllMedicines();
     if (mounted) Navigator.pop(context);

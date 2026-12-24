@@ -9,6 +9,7 @@ Mediary keeps medicines, prescriptions and medical reports in one place on the p
 - **Medicine schedules:** dosage, form, meal instructions and several times a day
 - **Reminders:** a notification 30 minutes before each dose and another at dose time
 - **Low-stock warnings:** set a refill level per medicine
+- **Dose history:** tap a dose when it is taken, then see your streak, missed doses and weekly adherence
 - **Prescriptions:** doctor, hospital, visit dates, linked medicines and a photo
 - **Medical reports:** blood tests, X-rays, ECG and more, with a photo or PDF attached
 - **English and Bangla**, switchable in settings
@@ -34,6 +35,8 @@ flutter run
 
 A release build for Android needs your own signing key, described in `android/key.properties` (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`).
 
+Run the tests with `flutter test`.
+
 ## Project structure
 
 ```
@@ -41,7 +44,7 @@ lib/
   main.dart      app start, Hive setup
   models/        Medicine, Prescription, Report, DoseLog
   screens/       home, medicines, records, history, profile
-  services/      notifications, language
+  services/      notifications, dose log, language
   l10n/          English and Bangla text
   utils/         theme
   widgets/       shared widgets

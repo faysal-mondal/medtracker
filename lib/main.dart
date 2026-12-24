@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'l10n/app_localizations.dart';
 import 'models/models.dart';
 import 'utils/theme.dart';
+import 'services/dose_service.dart';
 import 'services/locale_provider.dart';
 import 'services/notification_service.dart';
 import 'screens/main_nav.dart';
@@ -21,6 +22,7 @@ void main() async {
   await Hive.openBox<Report>('reports');
   await Hive.openBox<DoseLog>('dose_logs');
   await Hive.openBox('settings');
+  await DoseService().sync();
   await NotificationService().init();
   await NotificationService().scheduleAllMedicines();
   runApp(
